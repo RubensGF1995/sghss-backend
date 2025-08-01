@@ -1,0 +1,26 @@
+
+services:
+  api:
+    build: .
+    container_name: sghss_api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+  db:
+    image: postgres:14-alpine
+    container_name: sghss_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:
